@@ -1,0 +1,57 @@
+<div class="fee-constructor-container" [ngClass]="{ collapsed: isCollapsed }">
+  <div class="header-container">
+    <div class="title-section">
+      <h4 class="section-title">Program Creation</h4>
+    </div>
+
+    <div class="header-actions">
+      <button
+        class="add-btn"
+        matTooltip="Add Program"
+        (click)="insertProgram()">
+        <i class="fas fa-plus"></i>
+      </button>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <mat-table mat-table [dataSource]="dataSource" class="fee-table">
+    <ng-container matColumnDef="program_id">
+        <th mat-header-cell *matHeaderCellDef>Program Id</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.id || "NA" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="program_name">
+        <th mat-header-cell *matHeaderCellDef>Program Name</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.Program_name || "NA" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="program_code">
+        <th mat-header-cell *matHeaderCellDef>Program Code</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.Program_code || "NA" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="program_cat">
+        <th mat-header-cell *matHeaderCellDef>Program Category</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.Program_category || "NA" }}
+        </td>
+      </ng-container>
+
+      
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </mat-table>
+    <mat-paginator
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[5, 10, 20]"
+      showFirstLastButtons
+    >
+    </mat-paginator>
+  </div>
+</div>

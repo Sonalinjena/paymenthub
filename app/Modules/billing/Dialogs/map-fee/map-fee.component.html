@@ -1,0 +1,69 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <p class="header mb-0">Map Fee Details</p>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    mat-dialog-close
+  ></button>
+</div>
+<form [formGroup]="feeForm" class="fee-form">
+  <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Transaction Type</mat-label>
+
+        <mat-select formControlName="transaction_type">
+          <mat-option *ngFor="let type of transactionTypes" [value]="type">{{
+            type
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Transaction Category</mat-label>
+
+        <mat-select formControlName="transaction_categor">
+          <mat-option *ngFor="let type of transactionTypes" [value]="type">{{
+            type
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Is Default</mat-label>
+        <mat-select formControlName="is_default">
+          <mat-option value="true">TRUE</mat-option>
+          <mat-option value="false">FALSE</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="transaction_status">
+          <mat-option *ngFor="let status of statuses" [value]="status">{{
+            status
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+</form>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button color="warn" (click)="onCancel()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="!feeForm.valid"
+  >
+    Save
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,128 @@
+.fee-constructor-container {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  background: #fff;
+  border-radius: 10px;
+  margin-top: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+/* -----------------------------
+   Header section
+-------------------------------- */
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eaeaea;
+
+  .title-section {
+    .section-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: #616161;
+    }
+  }
+
+  .header-actions .add-btn {
+    background-color: #00bed4;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #009eb1;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+/* -----------------------------
+   Table Wrapper
+-------------------------------- */
+.table-wrapper {
+  margin-top: 1rem;
+  padding: 0; /* reduce boxy padding */
+  overflow-x: auto;
+  border-radius: 8px;
+ th {
+    width: 15rem;
+  }
+}
+
+/* Smooth scrollbar */
+.table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+/* -----------------------------
+   Material Table
+-------------------------------- */
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto; /* allow dynamic width */
+}
+
+/* Header cells */
+.fee-table th {
+  padding: 14px;
+  font-weight: 500;
+  color: #4f5b67;
+  background: #f1f4f8;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Body cells */
+.fee-table td {
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #374151;
+  border-bottom: 1px solid #ececec;
+}
+
+/* Hover row effect */
+.fee-table tr:hover {
+  background: #f9fafb;
+}
+
+/* -----------------------------
+   Responsive
+-------------------------------- */
+@media (max-width: 768px) {
+  .fee-table th,
+  .fee-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .fee-constructor-container {
+    padding: 0.8rem;
+  }
+}
+
+/* -----------------------------
+   Pagination alignment
+-------------------------------- */
+mat-paginator {
+  padding: 0.3rem 0.2rem;
+  background: transparent !important;
+  border-top: 1px solid #eaeaea;
+  margin-top: 0.5rem;
+}

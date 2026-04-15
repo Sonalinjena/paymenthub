@@ -1,0 +1,178 @@
+<div class="title-bar">
+  <h2>Program Configuration</h2>
+  <button mat-button class="back-page-btn" (click)="cancel.emit()">
+    <i class="fas fa-arrow-left me-2"></i> Back
+  </button>
+</div>
+
+<mat-horizontal-stepper [linear]="false" #stepper>
+  <!-- STEP 1: ADMIN DETAILS -->
+  <mat-step [stepControl]="adminForm">
+    <form [formGroup]="adminForm">
+      <h2 class="step-title">Admin Details</h2>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Admin Name</mat-label>
+        <input matInput formControlName="admin_name" [readonly]="true" />
+      </mat-form-field>
+
+      <div class="step-buttons">
+        <button mat-flat-button color="primary" matStepperNext [disabled]="adminForm.invalid">
+          Next
+        </button>
+      </div>
+    </form>
+  </mat-step>
+
+  <!-- STEP 2: PROGRAM SELECTION TABLE -->
+  <mat-step [stepControl]="programForm">
+    <form [formGroup]="programForm">
+      <h2 class="step-title">Select Programs</h2>
+
+      <mat-table mat-table [dataSource]="mainDataSource" class="table-wrapper">
+        <!-- Checkbox Column -->
+        <ng-container matColumnDef="select">
+          <th mat-header-cell *matHeaderCellDef>Select</th>
+          <td mat-cell *matCellDef="let row">
+            <mat-checkbox (change)="toggleSelection(row)" [checked]="isSelected(row)">
+            </mat-checkbox>
+          </td>
+        </ng-container>
+
+        <!-- Program Id -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>Program Id</th>
+          <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+        </ng-container>
+
+
+        <!-- Program Category -->
+        <ng-container matColumnDef="category">
+          <th mat-header-cell *matHeaderCellDef>Program Category</th>
+          <td mat-cell *matCellDef="let row">{{ row.Program_category }}</td>
+        </ng-container>
+
+        <!-- Program Name -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Program Name</th>
+          <td mat-cell *matCellDef="let row">{{ row.Program_name }}</td>
+        </ng-container>
+
+        <!-- Program Code -->
+        <ng-container matColumnDef="code">
+          <th mat-header-cell *matHeaderCellDef>Program Code</th>
+          <td mat-cell *matCellDef="let row">{{ row.Program_code }}</td>
+        </ng-container>
+
+
+
+        <tr mat-header-row *matHeaderRowDef="programColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: programColumns"></tr>
+      </mat-table>
+      <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons #mainPaginator>
+      </mat-paginator>
+
+      <div class="action-buttons">
+        <button mat-button matStepperPrevious class="btn-back">Back</button>
+        <button mat-flat-button color="primary" class="btn-submit" matStepperNext>
+          Review
+        </button>
+      </div>
+    </form>
+  </mat-step>
+
+  <!-- STEP 3: REVIEW SELECTION -->
+  <mat-step>
+    <div class="review-wrapper">
+      <!-- Header -->
+      <div class="review-header">
+        <h2 class="review-title">Review & Confirm</h2>
+        <p class="review-subtitle">
+          Please verify all details before submitting
+        </p>
+      </div>
+
+      <!-- Summary Grid -->
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="summary-icon">
+            <mat-icon>person</mat-icon>
+          </div>
+          <div class="summary-content">
+            <span class="summary-label">Admin Name</span>
+            <span class="summary-value">{{ adminForm.value.admin_name }}</span>
+          </div>
+        </div>
+
+        <div class="summary-item">
+          <div class="summary-icon">
+            <mat-icon>layers</mat-icon>
+          </div>
+          <div class="summary-content">
+            <span class="summary-label">Programs Selected</span>
+            <span class="summary-value">{{ selectedPrograms.length }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Programs Section -->
+      <div class="programs-section">
+        <div class="section-header">
+          <h3 class="section-title">Selected Programs</h3>
+          <span class="program-count">{{ selectedPrograms.length }} programs</span>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container" *ngIf="selectedPrograms.length > 0">
+          <mat-table mat-table [dataSource]="reviewDataSource" class="review-table">
+            <ng-container matColumnDef="Program_category">
+              <th mat-header-cell *matHeaderCellDef>Category</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="program-category">{{
+                  row.Program_category || "-"
+                  }}</span>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="Program_name">
+              <th mat-header-cell *matHeaderCellDef>Program Name</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="program-name">{{ row.Program_name }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="Program_code">
+              <th mat-header-cell *matHeaderCellDef>Code</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="program-code">{{ row.Program_code }}</span>
+              </td>
+            </ng-container>
+
+
+
+            <tr mat-header-row *matHeaderRowDef="reviewColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: reviewColumns" class="table-row"></tr>
+          </mat-table>
+          <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons #reviewPaginator>
+          </mat-paginator>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="selectedPrograms.length === 0">
+          <mat-icon class="empty-icon">inbox</mat-icon>
+          <p class="empty-text">No programs selected</p>
+          <p class="empty-subtext">Go back to select programs</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button mat-stroked-button color="warn" matStepperPrevious class="btn-back">
+          Back
+        </button>
+        <button mat-flat-button color="primary" (click)="submitConfig()" class="btn-submit">
+          <mat-icon>check_circle</mat-icon>
+          Submit Configuration
+        </button>
+      </div>
+    </div>
+  </mat-step>
+</mat-horizontal-stepper>

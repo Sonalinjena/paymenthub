@@ -1,0 +1,125 @@
+<div class="fee-stepper-container">
+  <!-- TITLE BAR -->
+  <div class="title-bar">
+    <h2>Rental Configuration</h2>
+    <button mat-button class="back-page-btn" (click)="cancel.emit()">
+      <i class="fas fa-arrow-left me-2"></i> Back
+    </button>
+  </div>
+
+  <mat-horizontal-stepper [linear]="false" #stepper class="mantis-stepper">
+    <!-- PAGE 1 -->
+    <mat-step [stepControl]="form1">
+      <form [formGroup]="form1">
+        <h3 class="step-title">Rental Creation</h3>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Merchant ID</mat-label>
+            <mat-select
+              formControlName="merchant_code"
+              onselect="fetchAllMcc()"
+            >
+              <mat-option *ngFor="let item of mccList" [value]="item">
+                {{ item }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Product Name</mat-label>
+            <mat-select formControlName="product_id">
+              <!-- <mat-option
+                *ngFor="let program of programList"
+                [value]="program.id"
+              >
+                {{ program.id }}-{{ program.Program_code }}
+              </mat-option> -->
+              <mat-option value="POS RENTAL">POS RENTAL</mat-option>
+              <mat-option value="SOUNDBOX RENTA">SOUNDBOX RENTAL</mat-option>
+              <mat-option value="MERCHANT MAINTENANCE RENTAL">MERCHANT MAINTENANCE RENTAL</mat-option>
+              <mat-option value="INVOICING RENTAL">INVOICING RENTAL</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Frequency</mat-label>
+            <mat-select formControlName="frequency">
+              <mat-option value="WEEKLY">WEEKLY</mat-option>
+              <mat-option value="BIWEEKLY">BIWEEKLY</mat-option>
+              <mat-option value="MONTHLY">MONTHLY</mat-option>
+              <mat-option value="QUARTERLY">QUARTERLY</mat-option>
+              <mat-option value="YEARLY">YEARLY</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Rental Amount</mat-label>
+            <input matInput formControlName="amount" required />
+          </mat-form-field>
+        </div>
+
+        <div class="step-buttons">
+          <button
+            mat-flat-button
+            color="primary"
+            matStepperNext
+            [disabled]="!form1.valid"
+            [ngClass]="{ disabled: form1.invalid }"
+          >
+            Next
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- PAGE 3 REVIEW -->
+    <mat-step>
+      <h3 class="step-title">Rental Review & Submit</h3>
+
+      <div class="review-card">
+        <div class="review-section">
+          <h4>Primary Details</h4>
+
+          <div class="review-grid">
+            <div class="pair">
+              <span class="label">Merchant Code</span>
+              <span class="value">{{ form1.value.merchant_code }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Product ID</span>
+              <span class="value">{{ form1.value.product_id }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Rental Amount</span>
+              <span class="value">{{ form1.value.amount }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Frequency</span>
+              <span class="value">{{ form1.value.frequency }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-buttons">
+        <button mat-button matStepperPrevious>Back</button>
+        <button
+          mat-flat-button
+          color="primary"
+          (click)="onSubmit()"
+          [disabled]="!form1.valid"
+          [ngClass]="{ disabled: form1.invalid }"
+        >
+          Submit
+        </button>
+        <button mat-button class="cancel-btn" (click)="cancel.emit()">
+          Cancel
+        </button>
+      </div>
+    </mat-step>
+  </mat-horizontal-stepper>
+</div>

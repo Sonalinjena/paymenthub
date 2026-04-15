@@ -1,0 +1,84 @@
+$primary-color: #2196f3;
+$text-color-dark: #212121;
+$text-color-light: #616161;
+$border-color: #e0e0e0;
+
+.breadcrumb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; 
+  background-color: #ffffff;
+  font-family: "Inter", sans-serif;
+  flex-direction: row;
+  margin-top: 1rem;
+  margin-left: 1rem;
+}
+
+.page-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #616161;
+  margin-right: 10px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+}
+
+.breadcrumb-item a {
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: #4b8bf4;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  content: "›";
+  color: #94a3b8;
+  padding: 0 0.5rem;
+}
+
+.breadcrumb-item.active {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/**--------------------------------RESPONSIVE LAYOUT--------------------------**/
+
+@media (max-width: 768px) {
+  .breadcrumb-header {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-left: 0%;
+    gap: 4px;
+  }
+
+  .breadcrumb {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .breadcrumb-header {
+    margin-top: 2rem;
+        margin-left: 1%;
+
+  }
+}
+

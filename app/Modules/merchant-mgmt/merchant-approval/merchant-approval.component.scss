@@ -1,0 +1,119 @@
+.task-table-wrapper {
+  margin-top: 20px;
+    -webkit-overflow-scrolling: touch;
+
+}
+
+.title-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #546881;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+
+.status-chip {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.status-chip.active {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-chip.completed {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.no-tasks {
+  margin-top: 20px;
+  text-align: center;
+  font-style: italic;
+  color: #888;
+}
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  button {
+    border: none;
+    background: none;
+    color: #546881;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      color: #00bed4;
+    }
+  }
+}
+
+.task-table {
+  width: max-content;
+  min-width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+    border-collapse: collapse;
+
+}
+
+.task-table th {
+  padding: 12px 16px;
+  background: #f7f9fb;
+  font-weight: 600;
+  color: #6a6a6a;
+  white-space: nowrap;
+  text-align: center;
+  border-bottom: 1px solid #ececec;
+}
+.truncate {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.task-table td {
+  padding: 10px 16px;
+  font-size: 13px;
+  text-align: center;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+  white-space: nowrap;
+}
+
+
+/* Reduce column width on small screens */
+@media (max-width: 768px) {
+  .task-table th,
+  .task-table td {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Optional: nicer scrollbar */
+.table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}

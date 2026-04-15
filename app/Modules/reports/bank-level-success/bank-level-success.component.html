@@ -1,0 +1,89 @@
+<div class="fee-constructor-container" [ngClass]="{ collapsed: isCollapsed }">
+  <div class="header-container">
+    <div class="title-section">
+      <h4 class="section-title">Program Level Success Rate</h4>
+    </div>
+  </div>
+
+  <div class="table-wrapper mat-elevation-z2">
+    <mat-table [dataSource]="dataSource" class="fee-table">
+
+      <!-- Bank Name Column -->
+      <ng-container matColumnDef="bank_name">
+        <th mat-header-cell *matHeaderCellDef>Bank Name</th>
+        <td mat-cell *matCellDef="let element" class="bank-name-cell">
+          {{ element.bank_name || 'NA' }}
+        </td>
+      </ng-container>
+
+      <!-- Program Column -->
+      <ng-container matColumnDef="program">
+        <th mat-header-cell *matHeaderCellDef>Program</th>
+        <td mat-cell *matCellDef="let element">
+          <span class="chip program-chip">{{ element.program || 'NA' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Category Column -->
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef>Category</th>
+        <td mat-cell *matCellDef="let element">
+          <span class="chip category-chip">{{ element.category || 'NA' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Total Transactions Column -->
+      <ng-container matColumnDef="total_txn">
+        <th mat-header-cell *matHeaderCellDef>Total Txn</th>
+        <td mat-cell *matCellDef="let element" class="total-txn-cell">
+          {{ element.total_txn || 'NA' }}
+        </td>
+      </ng-container>
+
+
+      <!-- Success/Failure Rate Column with Graph -->
+      <ng-container matColumnDef="success_percent">
+        <th mat-header-cell *matHeaderCellDef class="rate-header">Success / Failure Rate</th>
+        <td mat-cell *matCellDef="let element" class="rate-cell">
+          <div class="percentage-bar-wrapper">
+            <div class="percentage-bar">
+              <div class="success-bar" [style.width.%]="element.success_percent">
+                <span *ngIf="element.success_percent > 15">{{ element.success_percent }}%</span>
+              </div>
+              <div class="failure-bar" [style.width.%]="element.failure_percent">
+                <span *ngIf="element.failure_percent > 15">{{ element.failure_percent }}%</span>
+              </div>
+            </div>
+            <div class="percentage-text">
+              <span class="success-text">{{ element.success_percent }}%</span> / 
+              <span class="failure-text">{{ element.failure_percent }}%</span>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </mat-table>
+
+    <mat-paginator
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[5, 10, 20]"
+      showFirstLastButtons
+      class="me-4"
+    >
+    </mat-paginator>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend-container">
+    <div class="legend-item">
+      <div class="legend-color success"></div>
+      <span>Success Rate</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color failure"></div>
+      <span>Failure Rate</span>
+    </div>
+  </div>
+</div>

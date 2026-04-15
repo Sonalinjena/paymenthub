@@ -1,0 +1,117 @@
+<div class="dashboard-wrapper">
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="card hover-card">
+      <h4>Overall Success Rate</h4>
+      <h2>{{ summary.overallSuccessRate }}%</h2>
+    </div>
+
+    <div class="card hover-card">
+      <h4>Average Latency (P50)</h4>
+      <h2>{{ summary.avgLatencyP50 }} ms</h2>
+    </div>
+
+    <div class="card hover-card">
+      <h4>P95 Latency</h4>
+      <h2>{{ summary.p95Latency }} ms</h2>
+    </div>
+
+    <div class="card hover-card">
+      <h4>Total Volume</h4>
+      <h2>{{ summary.totalVolume | number }}</h2>
+    </div>
+
+  </div>
+
+  <!-- CHARTS -->  
+  <div class="chart-grid">
+
+    <div class="card hover-card">
+      <h3>Average Latency by Program</h3>
+       <ngx-charts-bar-vertical
+    [results]="latencyChartData"
+    [legend]="true"
+    [xAxis]="true"
+    [yAxis]="true"
+    [xAxisLabel]="xAxisLabelLatency"
+    [yAxisLabel]="yAxisLabelLatency"
+    [scheme]="latencyColorScheme"
+    [barPadding]="8"
+    [roundEdges]="true"
+    [animations]="true"
+    [showDataLabel]="true"
+    [view]="[850, 350]"
+  >
+  </ngx-charts-bar-vertical>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper mat-elevation-z2 hover-card table-full">
+
+
+  <h3 class="title">Program-wise Metrics</h3>
+
+  <mat-table [dataSource]="dataSource" class="program-table mat-elevation-z1 full-width-table">
+
+
+    <!-- Program Name -->
+    <ng-container matColumnDef="programName">
+      <th mat-header-cell *matHeaderCellDef> Program </th>
+      <td mat-cell *matCellDef="let p"> {{ p.programName }} </td>
+    </ng-container>
+
+    <!-- Success Rate -->
+    <ng-container matColumnDef="successRate">
+      <th mat-header-cell *matHeaderCellDef> Success % </th>
+      <td mat-cell *matCellDef="let p"> {{ p.successRate }}% </td>
+    </ng-container>
+
+    <!-- Failed Rate -->
+    <ng-container matColumnDef="failureRate">
+      <th mat-header-cell *matHeaderCellDef> Failure % </th>
+      <td mat-cell *matCellDef="let p"> {{ p.failureRate }}% </td>
+    </ng-container>
+
+    <!-- Volume -->
+    <ng-container matColumnDef="volume">
+      <th mat-header-cell *matHeaderCellDef> Volume </th>
+      <td mat-cell *matCellDef="let p"> {{ p.volume | number }} </td>
+    </ng-container>
+
+    <!-- Latency (Color Coded) -->
+    <ng-container matColumnDef="p95Latency">
+      <th mat-header-cell *matHeaderCellDef> P95 Latency </th>
+      <td mat-cell *matCellDef="let p"
+          [style.color]="getLatencyColor(p.p95Latency)"
+          class="latency-value">
+        {{ p.p95Latency }} ms
+      </td>
+    </ng-container>
+
+    <!-- Failure Reason -->
+    <ng-container matColumnDef="topFailureReason">
+      <th mat-header-cell *matHeaderCellDef> Failure Reason </th>
+      <td mat-cell *matCellDef="let p"> {{ p.topFailureReason }} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"
+        class="data-row">
+    </tr>
+
+  </mat-table>
+
+  <!-- Pagination -->
+  <mat-paginator 
+      [pageSize]="8"
+      [pageSizeOptions]="[5, 10, 20]"
+      showFirstLastButtons>
+  </mat-paginator>
+
+</div>
+
+</div>

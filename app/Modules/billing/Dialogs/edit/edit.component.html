@@ -1,0 +1,170 @@
+<div class=" d-flex justify-content-between align-items-center mb-4">
+    <p class="header">
+    Edit Fee Details
+    </p>
+    <button 
+      type="button" 
+      class="btn-close" 
+      aria-label="Close" 
+      mat-dialog-close>
+    </button> 
+  </div>
+
+<form [formGroup]="editForm" class="fee-form mt-3">
+ <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Program Name</mat-label>
+        <mat-select formControlName="program_name" (selectionChange)="onProgramSelect($event.value)">
+          <mat-option *ngFor="let program of programList" [value]="program.Program_name">
+            {{ program.Program_name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Program Code</mat-label>
+         <input
+          matInput
+          placeholder="Program Code"
+          formControlName="program_code"
+          readonly
+        />
+      </mat-form-field>
+    </div>
+
+  
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Fee Name</mat-label>
+        <input
+          matInput
+          placeholder="Enter fee name"
+          formControlName="fee_name"
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea
+          matInput
+          rows="1"
+          placeholder="Enter description"
+          formControlName="description"
+        ></textarea>
+      </mat-form-field>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Transaction Type</mat-label>
+         <input
+          matInput
+          placeholder="Enter transaction type"
+          formControlName="transaction_type"
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Transaction Status</mat-label>
+         <mat-select formControlName="txn_status">
+          <mat-option value="SUCCESS">SUCCESS</mat-option>
+          <mat-option value="FAILED">FAILED</mat-option>
+          <mat-option value="PENDING">PENDING</mat-option>
+        </mat-select>
+         <!-- <input
+          matInput
+          placeholder="Enter transaction status"
+          formControlName="txn_status"
+        /> -->
+      </mat-form-field>
+    </div>
+  </div>
+
+   <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Fee Model</mat-label>
+        <!-- <input
+          matInput
+          placeholder="Enter fee model"
+          formControlName="fee_model"
+        /> -->
+         <mat-select formControlName="fee_model">
+          <mat-option value="FLAT">FLAT</mat-option>
+          <mat-option value="PERCENTAGE">PERCENTAGE</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Operation</mat-label>
+         <mat-select formControlName="operation">
+          <mat-option value="DEBIT">DEBIT</mat-option>
+          <mat-option value="CREDIT">CREDIT</mat-option>
+        </mat-select>
+        <!-- <input
+          matInput
+          placeholder="Enter operation"
+          formControlName="operation"
+        /> -->
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Status</mat-label>
+         <mat-select formControlName="status">
+          <mat-option value="ACTIVE">ACTIVE</mat-option>
+          <mat-option value="INACTIVE">INACTIVE</mat-option>
+        </mat-select>
+         <!-- <input
+          matInput
+          placeholder="Enter status"
+          formControlName="status"
+        /> -->
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Value</mat-label>
+        <input
+          matInput
+          type="number"
+          placeholder="Enter value"
+          formControlName="value"
+        />
+      </mat-form-field>
+    </div>
+  </div>
+
+
+</form>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button color="warn" (click)="onCancel()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="!editForm.valid"
+     [ngClass]="{disabled:editForm.invalid}"
+  >
+    Save
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,167 @@
+<div class="checkout-wrapper">
+  <div class="payment-box">
+    <div class="header">
+      <i class="fas fa-credit-card icon"></i>
+      <div class="actions">
+        <i class="fas fa-info-circle"></i>
+        <i class="fas fa-copy"></i>
+      </div>
+    </div>
+
+    <h2 class="amount">{{ amount }} <span class="currency">INR</span></h2>
+
+    <!-- Initial Payment Mode Selection Screen -->
+    <div *ngIf="!showPaymentForm" class="payment-mode-screen">
+      <h3 class="payment-mode-heading">Payment Mode</h3>
+      
+      <div class="payment-mode-options">
+        <label class="mode-option">
+          <input 
+            type="radio" 
+            name="paymentMode" 
+            value="CARD"
+            [(ngModel)]="selectedPaymentMethod"
+          />
+          <span class="mode-label">
+            <i class="fas fa-credit-card"></i>
+            <span>CARD</span>
+          </span>
+        </label>
+
+        <label class="mode-option">
+          <input 
+            type="radio" 
+            name="paymentMode" 
+            value="UPI"
+            [(ngModel)]="selectedPaymentMethod"
+          />
+          <span class="mode-label">
+            <i class="fas fa-mobile-alt"></i>
+            <span>UPI</span>
+          </span>
+        </label>
+
+        <label class="mode-option">
+          <input 
+            type="radio" 
+            name="paymentMode" 
+            value="NET BANKING"
+            [(ngModel)]="selectedPaymentMethod"
+          />
+          <span class="mode-label">
+            <i class="fas fa-credit-card"></i>
+            <span>NET BANKING</span>
+          </span>
+        </label>
+      </div>
+
+      <button 
+        class="proceed-btn" 
+        (click)="proceedToPayment()"
+        [disabled]="!selectedPaymentMethod"
+      >
+        PROCEED
+      </button>
+    </div>
+
+    <!-- Card Payment Form -->
+    <form 
+      *ngIf="showPaymentForm && selectedPaymentMethod === 'CARD'" 
+      [formGroup]="cardForm" 
+      (ngSubmit)="payNow()"
+    >
+      <div class="input">
+        <i class="fas fa-credit-card icon"></i>
+        <input
+          type="text"
+          placeholder="0000 0000 0000 0000"
+          maxlength="19"
+          formControlName="cardNumber"
+          (input)="formatCardNumber($event)"
+        />
+      </div>
+
+      <div class="input">
+        <i class="fas fa-user icon"></i>
+        <input
+          type="text"
+          placeholder="Name on card"
+          formControlName="name"
+        />
+      </div>
+
+      <div class="row">
+        <div class="half">
+          <div class="input">
+            <i class="fas fa-calendar icon"></i>
+            <input
+              type="text"
+              placeholder="MM/YY"
+              maxlength="5"
+              formControlName="validTo"
+              (input)="formatExpiryDate($event)"
+            />
+          </div>
+        </div>
+        <div class="half">
+          <div class="input">
+            <i class="fas fa-lock icon"></i>
+            <input
+              type="text"
+              placeholder="CVV"
+              maxlength="3"
+              formControlName="cvv"
+              (input)="allowOnlyNumbers($event)"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="card-icons">
+        <!-- <img src="assets/ICONS/visa.png" alt="Visa" />
+        <img src="assets/ICONS/paypal.png" alt="PayPal" />
+        <img src="assets/ICONS/npci.png" alt="NPCI" /> -->
+        <img [src]="loadimg(gatewayData)" alt="gatewayLogo" />
+      </div>
+
+      <div class="form-actions">
+        <button class="back-btn" type="button" (click)="goBack()">
+          BACK
+        </button>
+        <button class="pay-btn" type="submit" [disabled]="!cardForm.valid">
+          PAY
+        </button>
+      </div>
+    </form>
+
+    <!-- UPI Payment Form -->
+    <form 
+      *ngIf="showPaymentForm && selectedPaymentMethod === 'UPI'" 
+      [formGroup]="upiForm" 
+      (ngSubmit)="payNowUPI()"
+    >
+      <div class="input">
+        <i class="fas fa-mobile-alt icon"></i>
+        <input
+          type="text"
+          placeholder="Enter UPI ID (e.g., name@upi)"
+          formControlName="upiId"
+        />
+      </div>
+
+      <div class="upi-icons">
+        <img [src]="loadimg(gatewayData)" alt="gatewayLogo" />
+      </div>
+
+      <div class="form-actions">
+        <button class="back-btn" type="button" (click)="goBack()">
+          BACK
+        </button>
+        <button class="pay-btn" type="submit" [disabled]="!upiForm.valid">
+          PAY
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<div class="fee-constructor-container" [ngClass]="{ collapsed: isCollapsed }" *ngIf="!showFeeStepper">
+  <div class="header-container">
+    <div class="title-section">
+      <h4 class="section-title">Program Info</h4>
+    </div>
+
+    <div class="header-actions">
+      <button class="add-btn" matTooltip="Add Fee" (click)="addRental()">
+        <i class="fas fa-plus"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <mat-table [dataSource]="dataSource" class="fee-table">
+
+      <!--id-->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>Program ID</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.id || "NA" }}
+        </td>
+      </ng-container>
+
+      <!-- Program Name -->
+      <ng-container matColumnDef="program_name">
+        <th mat-header-cell *matHeaderCellDef>Program Name</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.program_name || "NA" }}
+        </td>
+      </ng-container>
+
+      <!-- Program Code -->
+      <ng-container matColumnDef="program_code">
+        <th mat-header-cell *matHeaderCellDef>Program Code</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.program_code || "NA" }}
+        </td>
+      </ng-container>
+
+      <!-- Program Category -->
+      <ng-container matColumnDef="program_category">
+        <th mat-header-cell *matHeaderCellDef>Category</th>
+        <td mat-cell *matCellDef="let element">
+          <span class="chip">{{ element.program_category || "NA" }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Admin Name -->
+      <ng-container matColumnDef="admin_name">
+        <th mat-header-cell *matHeaderCellDef>Admin</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.admin_name || "NA" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let element" class="action-buttons">
+          <button matTooltip="Remove" (click)="remove(element)">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        </td>
+      </ng-container>
+
+
+      <!-- Header & Row Render -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    </mat-table>
+
+    <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons>
+    </mat-paginator>
+  </div>
+
+
+
+</div>
+
+<div *ngIf="showFeeStepper">
+  <app-program-config *ngIf="showFeeStepper" (cancel)="exitStepper()" (back)="showFeeStepper = false">
+  </app-program-config>
+</div>
+
+<ng-template #confirmDialog>
+  <div class="dialog-header">
+    <h2>Confirm Remove</h2>
+  </div>
+  <mat-dialog-content class="dialog-content">
+    Are you sure you want to remove <strong>{{ selectedProgram?.program_name }}</strong>?
+  </mat-dialog-content>
+  <mat-dialog-actions class="dialog-actions">
+    <button class="btn-danger" (click)="confirmRemove()">Yes, Remove</button>
+    <button class="btn-secondary" mat-dialog-close>Cancel</button>
+  </mat-dialog-actions>
+</ng-template>

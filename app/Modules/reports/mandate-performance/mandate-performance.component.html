@@ -1,0 +1,22 @@
+<div class="fee-constructor-container" [ngClass]="{ collapsed: isCollapsed }">
+  <div class="header-container">
+    <div class="title-section">
+      <h4 class="section-title">Mandate Performance</h4>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <ngx-charts-pie-chart
+      [view]="view"
+      [results]="chartData"
+      [legend]="showLegend"
+      [legendPosition]="legendPosition"
+      [labels]="showLabels"
+      [doughnut]="false"
+      [arcWidth]="0.25"
+      [gradient]="gradient"
+      [tooltipDisabled]="false"
+      [scheme]="colorScheme"
+      (select)="onSelect($event)">
+    </ngx-charts-pie-chart>
+  </div>

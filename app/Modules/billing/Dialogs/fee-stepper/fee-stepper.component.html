@@ -1,0 +1,330 @@
+<div class="fee-stepper-container">
+  <!-- TITLE BAR -->
+  <div class="title-bar">
+    <h2>{{ isEdit ? "Edit Fee" : "Create Fee" }}</h2>
+    <button mat-button class="back-page-btn" (click)="cancel.emit()">
+      <i class="fas fa-arrow-left me-2"></i> Back to Fees
+    </button>
+  </div>
+
+  <mat-horizontal-stepper [linear]="false" #stepper class="mantis-stepper">
+    <!-- PAGE 1 -->
+    <mat-step [stepControl]="form1">
+      <form [formGroup]="form1">
+        <h3 class="step-title">Primary Fee Details</h3>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Fee Name</mat-label>
+            <input matInput formControlName="fee_name" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="1"></textarea>
+          </mat-form-field>
+          <!-- PROGRAM CATEGORY -->
+          <mat-form-field appearance="outline">
+            <mat-label>Program Category</mat-label>
+            <mat-select formControlName="program_cat" (selectionChange)="onCategorySelect($event.value)">
+              <mat-option *ngFor="let cat of progCategories" [value]="cat">
+                {{ cat }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- PROGRAM NAME -->
+          <mat-form-field appearance="outline">
+            <mat-label>Program Name</mat-label>
+            <mat-select formControlName="program_name" [disabled]="isEdit || !programList.length"
+              (selectionChange)="onProgramSelect($event.value)">
+              <mat-option *ngFor="let program of programList" [value]="program.program_name">
+                {{ program.program_name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- PROGRAM CODE -->
+          <mat-form-field appearance="outline">
+            <mat-label>Program Code</mat-label>
+            <input matInput formControlName="program_code" [readonly]="true" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Transaction Type</mat-label>
+            <input matInput placeholder="Enter transaction type" formControlName="transaction_type" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Transaction Status</mat-label>
+            <mat-select formControlName="transaction_status">
+              <mat-option value="SUCCESS">SUCCESS</mat-option>
+              <mat-option value="FAILED">FAILED</mat-option>
+              <mat-option value="PENDING">PENDING</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>MCC</mat-label>
+            <mat-select formControlName="mcc" onselect="fetchAllMcc()">
+              <mat-option value="NA">Not Applicable</mat-option>
+              <mat-option value="*">* - Applicable to all</mat-option>
+              <mat-option *ngFor="let item of mccList" [value]="item.mcc_code">
+                {{ item.mcc_code }} -{{item.mcc_category}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="step-buttons">
+          <button mat-flat-button color="primary" matStepperNext [disabled]="!form1.valid"
+            [ngClass]="{ disabled: form1.invalid }">
+            Next
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- PAGE 2 -->
+    <mat-step [stepControl]="form2">
+      <form [formGroup]="form2">
+        <h3 class="step-title">Fee Configuration</h3>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Fee Model</mat-label>
+            <mat-select formControlName="fee_model">
+              <mat-option value="FLAT">FLAT</mat-option>
+              <mat-option value="PERCENTAGE">PERCENTAGE</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fee Type</mat-label>
+            <mat-select formControlName="fee_type">
+              <mat-option value="PER TRANSACTION">PER TRANSACTION</mat-option>
+              <mat-option value="ROLLING RESERVE">ROLLING RESERVE</mat-option>
+              <mat-option value="SURCHARGE">SURCHARGE</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Time period -->
+          <mat-form-field appearance="outline">
+            <mat-label>Time Period</mat-label>
+            <input type="number" matInput formControlName="time_period"
+              [disabled]="form2.get('fee_type')?.value !== 'ROLLING RESEREVE'" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Operation</mat-label>
+            <mat-select formControlName="operation">
+              <mat-option value="DEBIT">DEBIT</mat-option>
+              <mat-option value="CREDIT">CREDIT</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Currency</mat-label>
+            <mat-select formControlName="currency">
+              <mat-option value="INR">INR</mat-option>
+              <mat-option value="USD">USD</mat-option>
+              <mat-option value="EUR">EUR</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Value</mat-label>
+            <input type="number" matInput formControlName="value" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Min Amount</mat-label>
+            <input type="number" matInput formControlName="min_amt" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Max Amount</mat-label>
+            <input type="number" matInput formControlName="max_amt" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              <mat-option value="ACTIVE">ACTIVE</mat-option>
+              <mat-option value="INACTIVE">INACTIVE</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- AUTO APPLY -->
+          <mat-checkbox formControlName="auto_apply" [disabled]="isEdit">Auto Apply</mat-checkbox>
+
+          <!-- IS SURCHARGE -->
+          <mat-checkbox formControlName="is_surcharge">
+            Apply Surcharge
+          </mat-checkbox>
+
+          <!-- IS GST -->
+          <mat-checkbox formControlName="is_gst">Apply GST</mat-checkbox>
+
+          <!-- GST VALUE (enabled only if is_gst is true) -->
+          <mat-form-field appearance="outline" *ngIf="form2.get('is_gst')?.value">
+            <mat-label>GST Value (%)</mat-label>
+            <input type="number" matInput formControlName="gst_value" />
+          </mat-form-field>
+        </div>
+
+        <div class="step-buttons">
+          <button mat-button matStepperPrevious>Back</button>
+          <button mat-flat-button color="primary" matStepperNext [disabled]="!form2.valid"
+            [ngClass]="{ disabled: form2.invalid }">
+            Review
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- PAGE 3 REVIEW -->
+    <mat-step>
+      <h3 class="step-title">Review & Submit</h3>
+
+      <div class="review-card">
+        <div class="review-section">
+          <h4>Primary Details</h4>
+
+          <div class="review-grid">
+            <div class="pair">
+              <span class="label">Fee Name</span>
+              <span class="value">{{ form1.value.fee_name }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Fee Type</span>
+              <span class="value">{{ form2.value.fee_type }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Description</span>
+              <span class="value">{{ form1.value.description }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Program Category</span>
+              <span class="value">
+                {{ form1.value.program_cat }}
+              </span>
+            </div>
+
+
+            <div class="pair">
+              <span class="label">Program</span>
+              <span class="value">{{ form1.value.program_name }} ({{
+                form1.value.program_code
+                }})</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Transaction Type</span>
+              <span class="value">{{ form1.value.transaction_type }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Transaction Status</span>
+              <span class="value">{{ form1.value.transaction_status }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">MCC</span>
+              <span class="value">{{ form1.value.mcc }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <h4>Fee Configuration</h4>
+
+          <div class="review-grid">
+            <div class="pair">
+              <span class="label">Fee Model</span>
+              <span class="value">{{ form2.value.fee_model }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Operation</span>
+              <span class="value">{{ form2.value.operation }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Currency</span>
+              <span class="value">{{ form2.value.currency }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Value</span>
+              <span class="value">{{ form2.value.value }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Min Amount</span>
+              <span class="value">{{ form2.value.min_amt }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Max Amount</span>
+              <span class="value">{{ form2.value.max_amt }}</span>
+            </div>
+
+            <div class="pair">
+              <span class="label">Status</span>
+              <span class="value">{{ form2.value.status }}</span>
+            </div>
+
+            <!-- Time Period -->
+            <div class="pair" *ngIf="form2.value.time_period">
+              <span class="label">Time Period</span>
+              <span class="value">{{ form2.value.time_period }}</span>
+            </div>
+
+            <!-- Auto Apply -->
+            <div class="pair">
+              <span class="label">Auto Apply</span>
+              <span class="value">{{
+                form2.value.auto_apply ? "Yes" : "No"
+                }}</span>
+            </div>
+
+            <!-- Is Surcharge -->
+            <div class="pair">
+              <span class="label">Apply Surcharge</span>
+              <span class="value">{{
+                form2.value.is_surcharge ? "Yes" : "No"
+                }}</span>
+            </div>
+
+            <!-- Is GST -->
+            <div class="pair">
+              <span class="label">Apply GST</span>
+              <span class="value">{{ form2.value.is_gst ? "Yes" : "No" }}</span>
+            </div>
+
+            <!-- GST Value (only show if GST applied) -->
+            <div class="pair" *ngIf="form2.value.is_gst">
+              <span class="label">GST Value (%)</span>
+              <span class="value">{{ form2.value.gst_value }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-buttons">
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-flat-button color="primary" (click)="isEdit ? submitEdit() : onSubmit()"
+          [disabled]="!form1.valid && !form2.valid" [ngClass]="{ disabled: form1.invalid }">
+          Submit
+        </button>
+        <button mat-button class="cancel-btn" (click)="cancel.emit()">
+          Cancel
+        </button>
+      </div>
+    </mat-step>
+  </mat-horizontal-stepper>
+</div>

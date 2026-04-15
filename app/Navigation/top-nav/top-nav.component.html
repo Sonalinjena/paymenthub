@@ -1,0 +1,61 @@
+<nav class="top-navbar navbar navbar-expand-lg px-3">
+  <div class="brand-container">
+    <img src="../../../assets/jio.png" alt="Logo" class="brand-logo" />
+  </div>
+  <button class="btn toggle-btn d-lg-none" (click)="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+  </button>
+  <div class="navbar-collapse justify-content-end">
+    <ul class="navbar-nav align-items-center">
+      <li
+        class="nav-item"
+        (click)="fullScreen()"
+        *ngIf="!isFullScreen"
+        matTooltipPosition="below"
+        matTooltip="Fullscreen"
+      >
+        <a class="nav-link">
+          <img
+            src="../../assets/solar_full-screen-bold.svg"
+            alt="Full Screen"
+          />
+        </a>
+      </li>
+      <li class="nav-item" (click)="fullScreen()" *ngIf="isFullScreen">
+        <a class="nav-link">
+          <i class="fas fa-compress text-center"></i>
+        </a>
+      </li>
+
+      <li class="nav-item profile-menu dropdown ms-2">
+        <a
+          class="nav-link d-flex align-items-center"
+          href="#"
+          id="profileDropdown"
+          role="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <img
+            src="../../../assets/avatar2.png"
+            class="profile-avatar me-2"
+            alt="Profile"
+          />
+          <span class="username me-2">{{ username }}</span>
+          <i class="fas fa-chevron-down small"></i>
+        </a>
+        <ul
+          class="dropdown-menu dropdown-menu-end shadow"
+          aria-labelledby="profileDropdown"
+        >
+          <li>
+            <a class="dropdown-item text-danger" (click)="logout()">
+              <i class="fas fa-sign-out-alt me-2"></i>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>

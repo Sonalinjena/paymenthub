@@ -1,0 +1,216 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <p class="header mb-0">Merchant Details</p>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    mat-dialog-close
+  ></button>
+</div>
+
+<form [formGroup]="reportForm">
+  <div class="section">
+    <div class="row g-3 align-items-center">
+      <div class="col-md-6 d-flex">
+        <label for="program_name" class="form-label flex-label"
+          >Merchant ID:</label
+        >
+        <input
+          type="text"
+          id="merchant_id"
+          class="form-control"
+          formControlName="merchant_id"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="program_name" class="form-label flex-label"
+          >Sub Merchant ID:</label
+        >
+        <input
+          type="text"
+          id="sub_mid"
+          class="form-control"
+          formControlName="sub_mid"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="program_code" class="form-label flex-label"
+          >Ref Mid</label
+        >
+        <input
+          type="text"
+          id="ref_mid"
+          class="form-control"
+          formControlName="ref_mid"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="fee_name" class="form-label flex-label">Name:</label>
+        <input
+          type="text"
+          id="name"
+          class="form-control"
+          formControlName="name"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="fee_type" class="form-label flex-label">Address</label>
+        <input
+          type="text"
+          id="address"
+          class="form-control"
+          formControlName="address"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="fee_code" class="form-label flex-label">City</label>
+        <input
+          type="text"
+          id="city"
+          class="form-control"
+          formControlName="city"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="fee_model" class="form-label flex-label">State</label>
+        <input
+          type="text"
+          id="state"
+          class="form-control"
+          formControlName="state"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="max_amount" class="form-label flex-label"
+          >Pincode:</label
+        >
+        <input
+          type="text"
+          id="pincode"
+          class="form-control"
+          formControlName="pincode"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="created_date" class="form-label flex-label">
+          Created Date:
+        </label>
+        <input
+          type="text"
+          id="created_date"
+          class="form-control"
+          formControlName="created_date"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="modification_date" class="form-label flex-label">
+          Updated Date:
+        </label>
+        <input
+          type="text"
+          id="updated_date"
+          class="form-control"
+          formControlName="updated_date"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="transaction_type" class="form-label flex-label">
+          Email:
+        </label>
+        <input
+          type="text"
+          id="email"
+          class="form-control"
+          formControlName="email"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="description" class="form-label flex-label"
+          >Phone Number:</label
+        >
+        <input
+          type="text"
+          id="phone_number"
+          class="form-control truncate"
+          formControlName="phone_number"
+          readonly
+          [matTooltip]="data.description"
+          matTooltipPosition="above"
+        />
+      </div>
+
+      <div class="col-md-6 d-flex">
+        <label for="mcc" class="form-label flex-label">Program:</label>
+        <input
+          type="text"
+          id="program"
+          class="form-control"
+          formControlName="program"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="currency" class="form-label flex-label">Program Category:</label>
+        <input
+          type="text"
+          id="program_category"
+          class="form-control"
+          formControlName="program_category"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="txn_status" class="form-label flex-label"
+          >kyc Status:</label
+        >
+        <input
+          type="text"
+          id="kyc_status"
+          class="form-control status-badge"
+          formControlName="kyc_status"
+          [ngClass]="{
+            success: data.kyc_status === 'Approved',
+            fail: data.kyc_status === 'Rejected',
+            pending: data.kyc_status === 'Pending'
+          }"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="min_amount" class="form-label flex-label"
+          >Is Active:</label
+        >
+        <input
+          type="text"
+          id="is_active"
+          class="form-control"
+          formControlName="is_active"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="max_amount" class="form-label flex-label"
+          >admin:</label
+        >
+        <input
+          type="text"
+          id="admin"
+          class="form-control"
+          formControlName="admin"
+          readonly
+        />
+      </div>
+    </div>
+  </div>
+</form>

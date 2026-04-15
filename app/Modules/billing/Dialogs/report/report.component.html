@@ -1,0 +1,298 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <p class="header mb-0">Fee Details</p>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    mat-dialog-close
+  ></button>
+</div>
+
+<form [formGroup]="reportForm">
+  <div class="section">
+    <div class="row g-3 align-items-center">
+       <div class="col-md-6 d-flex">
+        <label for="program_cat" class="form-label flex-label"
+          >Program Category:</label
+        >
+        <input
+          type="text"
+          id="program_name"
+          class="form-control"
+          formControlName="program_cat"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="program_name" class="form-label flex-label"
+          >Program Name:</label
+        >
+        <input
+          type="text"
+          id="program_name"
+          class="form-control"
+          formControlName="program_name"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="program_code" class="form-label flex-label"
+          >Program code:</label
+        >
+        <input
+          type="text"
+          id="program_code"
+          class="form-control"
+          formControlName="program_code"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="fee_name" class="form-label flex-label">Fee Name:</label>
+        <input
+          type="text"
+          id="fee_name"
+          class="form-control"
+          formControlName="fee_name"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="fee_type" class="form-label flex-label">Fee Type:</label>
+        <input
+          type="text"
+          id="fee_name"
+          class="form-control"
+          formControlName="fee_type"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="fee_code" class="form-label flex-label">Fee Code:</label>
+        <input
+          type="text"
+          id="fee_code"
+          class="form-control"
+          formControlName="fee_code"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="fee_model" class="form-label flex-label">Fee Model:</label>
+        <input
+          type="text"
+          id="fee_model"
+          class="form-control"
+          formControlName="fee_model"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="created_date" class="form-label flex-label">
+          Created Date:
+        </label>
+        <input
+          type="text"
+          id="created_date"
+          class="form-control"
+          formControlName="created_date"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="modification_date" class="form-label flex-label">
+          Modification Date:
+        </label>
+        <input
+          type="text"
+          id="modification_date"
+          class="form-control"
+          formControlName="modification_date"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="transaction_type" class="form-label flex-label">
+          Transaction Type:
+        </label>
+        <input
+          type="text"
+          id="transaction_type"
+          class="form-control"
+          formControlName="transaction_type"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="txn_status" class="form-label flex-label"
+          >Transaction Status:</label
+        >
+        <input
+          type="text"
+          id="txn_status"
+          class="form-control status-badge"
+          formControlName="txn_status"
+          [ngClass]="{
+            success: data.txn_status === 'SUCCESS',
+            fail: data.txn_status === 'FAILED',
+            pending: data.txn_status === 'PENDING'
+          }"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="description" class="form-label flex-label"
+          >Description:</label
+        >
+        <input
+          type="text"
+          id="description"
+          class="form-control truncate"
+          formControlName="description"
+          readonly
+          [matTooltip]="data.description"
+          matTooltipPosition="above"
+        />
+      </div>
+
+      <div class="col-md-6 d-flex">
+        <label for="mcc" class="form-label flex-label">MCC:</label>
+        <input
+          type="text"
+          id="mcc"
+          class="form-control"
+          formControlName="mcc"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="currency" class="form-label flex-label">Currency:</label>
+        <input
+          type="text"
+          id="currency"
+          class="form-control"
+          formControlName="currency"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="min_amount" class="form-label flex-label"
+          >Minimum Amount:</label
+        >
+        <input
+          type="text"
+          id="min_amount"
+          class="form-control"
+          formControlName="min_amount"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="max_amount" class="form-label flex-label"
+          >Maximum Amount:</label
+        >
+        <input
+          type="text"
+          id="max_amount"
+          class="form-control"
+          formControlName="max_amount"
+          readonly
+        />
+      </div>
+
+      <div class="col-md-6 d-flex">
+        <label for="operation" class="form-label flex-label">Operation:</label>
+        <input
+          type="text"
+          id="operation"
+          class="form-control"
+          formControlName="operation"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="status" class="form-label flex-label">Status:</label>
+        <input
+          type="text"
+          id="status"
+          class="form-control status-badge"
+          formControlName="status"
+          [ngClass]="{
+            success: data.status === 'ACTIVE',
+            fail: data.status === 'INACTIVE'
+          }"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="value" class="form-label flex-label">Value:</label>
+        <input
+          type="text"
+          id="value"
+          class="form-control"
+          formControlName="value"
+          readonly
+        />
+      </div>
+
+      <div class="col-md-6 d-flex" *ngIf="reportForm.value.time_period">
+        <label for="time_period" class="form-label flex-label"
+          >Time Period:</label
+        >
+        <input
+          type="text"
+          id="time_period"
+          class="form-control"
+          formControlName="time_period"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="auto_apply" class="form-label flex-label"
+          >Auto Apply:</label
+        >
+        <input
+          type="text"
+          id="auto_apply"
+          class="form-control"
+          [value]="reportForm.value.auto_apply ? 'YES' : 'NO'"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="is_surcharge" class="form-label flex-label"
+          >Apply Surcharge:</label
+        >
+        <input
+          type="text"
+          id="is_surcharge"
+          class="form-control"
+          [value]="reportForm.value.is_surcharge ? 'YES' : 'NO'"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex">
+        <label for="is_gst" class="form-label flex-label">Apply GST:</label>
+        <input
+          type="text"
+          id="is_gst"
+          class="form-control"
+          [value]="reportForm.value.is_gst ? 'YES' : 'NO'"
+          readonly
+        />
+      </div>
+      <div class="col-md-6 d-flex" *ngIf="reportForm.value.is_gst">
+        <label for="gst_value" class="form-label flex-label"
+          >GST Value (%):</label
+        >
+        <input
+          type="text"
+          id="gst_value"
+          class="form-control"
+          formControlName="gst_value"
+          readonly
+        />
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,117 @@
+<div class="fee-constructor-container" [ngClass]="{ collapsed: isCollapsed }">
+    <div class="header-container">
+        <div class="title-section">
+            <h4 class="section-title">Chargeback Report
+            </h4>
+        </div>
+    </div>
+    <div class="controls">
+        <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input matInput [matDatepicker]="picker1" [max]="maxDate" [formControl]="start" />
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input matInput [matDatepicker]="picker2" [max]="maxDate" [formControl]="end" />
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+
+        <div class="input-field">
+            <mat-form-field appearance="outline">
+                <mat-label>RRN Number</mat-label>
+                <input matInput [(ngModel)]="rrn_number" name="rrn_number" placeholder="Enter RRN">
+            </mat-form-field>
+        </div>
+
+        <div class="input-field">
+            <mat-form-field appearance="outline">
+                <mat-label>Merchant ID</mat-label>
+                <input matInput [(ngModel)]="merchant_id" name="merchant_id" placeholder="Enter Merchant ID">
+            </mat-form-field>
+        </div>
+
+        <div class="input-field">
+            <mat-form-field appearance="outline">
+                <mat-label>Status</mat-label>
+                <mat-select [(ngModel)]="status" name="status">
+                    <mat-option value="">All</mat-option>
+                    <mat-option *ngFor="let s of statusList" [value]="s">{{ s }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="input-field">
+            <mat-form-field appearance="outline">
+                <mat-label>Sub Status</mat-label>
+                <mat-select [(ngModel)]="sub_status" name="sub_status">
+                    <mat-option value="">All</mat-option>
+                    <mat-option *ngFor="let s of subStatusList" [value]="s">{{ s }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+
+        <button mat-raised-button color="primary" (click)="applyDateFilter()">Filter</button>
+        <button mat-raised-button color="primary" (click)="clearDateFilter()">Clear</button>
+        <button mat-raised-button color="primary" (click)="exportCsv()">
+            Export CSV
+        </button>
+
+    </div>
+
+    <div class="table-wrapper mat-elevation-z2">
+
+        <mat-table [dataSource]="dataSource" class="fee-table">
+
+            <!-- Dynamic Columns -->
+            <ng-container *ngFor="let col of displayedColumns" [matColumnDef]="col">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ formatHeader(col) }}
+                </th>
+
+                <td mat-cell *matCellDef="let element">
+
+                    <!-- STATUS BADGE -->
+                    <ng-container *ngIf="col === 'txn_status'; else checkDate">
+                        <span class="status-badge" [ngClass]="{
+            success: element[col] === 'SUCCESS',
+            fail: element[col] === 'FAILED',
+            pending: element[col] === 'PENDING'
+          }">
+                            {{ element[col] || 'NA' }}
+                        </span>
+                    </ng-container>
+
+                    <!-- DATE FIELDS -->
+                    <ng-template #checkDate>
+                        <ng-container *ngIf="col === 'created_date' || col === 'modification_date'; 
+                   else defaultCell">
+                            {{ element[col] ? (element[col] | date:'dd MMM yyyy, hh:mm a') : 'NA' }}
+                        </ng-container>
+                    </ng-template>
+
+                    <!-- DEFAULT FIELDS -->
+                    <ng-template #defaultCell>
+                        {{ element[col] || 'NA' }}
+                    </ng-template>
+
+                </td>
+
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        </mat-table>
+
+
+
+        <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons class="me-4">
+        </mat-paginator>
+    </div>
+</div>

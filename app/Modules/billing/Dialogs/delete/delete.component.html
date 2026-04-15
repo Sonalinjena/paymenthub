@@ -1,0 +1,25 @@
+<div class=" d-flex justify-content-between align-items-center mb-4">
+    <p class="header mb-0">
+      Confirm delete
+    </p>
+    <button 
+      type="button" 
+      class="btn-close" 
+      aria-label="Close" 
+      mat-dialog-close>
+    </button> 
+  </div><mat-dialog-content class="mb-3">
+  Are you sure you want to delete  ?
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button
+    mat-dialog-close
+    class="btn btn-outline-danger ms-2 me-2"
+    (click)="confirm()"
+  >
+    Yes
+  </button>
+  <button mat-dialog-close class="btn btn-outline-secondary" (click)="close()">
+    No
+  </button>
+</mat-dialog-actions>

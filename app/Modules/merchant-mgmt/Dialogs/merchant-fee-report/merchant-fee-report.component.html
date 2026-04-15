@@ -1,0 +1,165 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <p class="header mb-0">Merchant Details</p>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    mat-dialog-close
+  ></button>
+</div>
+
+<div class="fee-section mt-4" *ngIf="feeList?.length > 0">
+
+  <mat-accordion multi>
+    <mat-expansion-panel *ngFor="let fee of feeList; index as i">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+        {{ fee.FeeName}} - {{fee.FeeCode}}
+      
+        </mat-panel-title>
+        <mat-panel-description>
+          {{ fee.Description }}
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <div class="p-3">
+        
+        <!-- Basic Information -->
+        <div class="section mb-3">
+          <p class="section-header">Basic Information</p>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label>Fee Name</label>
+              <input class="form-control" [value]="fee.FeeName" readonly />
+            </div>
+            <div class="col-md-4">
+              <label>Fee Code</label>
+              <input class="form-control" [value]="fee.FeeCode" readonly />
+            </div>
+            <div class="col-md-4">
+              <label>Category</label>
+              <input class="form-control" [value]="fee.Category" readonly />
+            </div>
+          </div>
+        </div>
+
+        <!-- Fee Configuration -->
+        <div class="section mb-3">
+          <p class="section-header">Fee Configuration</p>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label>Fee Type</label>
+              <input class="form-control" [value]="fee.FeeType" readonly />
+            </div>
+            <div class="col-md-3">
+              <label>Fee Model</label>
+              <input class="form-control" [value]="fee.FeeModel" readonly />
+            </div>
+            <div class="col-md-3">
+              <label>Value</label>
+              <input class="form-control" [value]="fee.Value" readonly />
+            </div>
+            <div class="col-md-3">
+              <label>Currency</label>
+              <input class="form-control" [value]="fee.Currency" readonly />
+            </div>
+          </div>
+        </div>
+
+        <!-- Amount Limits -->
+        <div class="section mb-3">
+          <p class="section-header">Amount Limits</p>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label>Min Amount</label>
+              <input class="form-control" [value]="fee.MinAmount" readonly />
+            </div>
+            <div class="col-md-4">
+              <label>Max Amount</label>
+              <input class="form-control" [value]="fee.MaxAmount" readonly />
+            </div>
+            <div class="col-md-4">
+              <label>Time Period</label>
+              <input class="form-control" [value]="fee.TimePeriod" readonly />
+            </div>
+          </div>
+        </div>
+
+        <!-- Program & Transaction Details -->
+        <div class="section mb-3">
+          <p class="section-header">Program & Transaction Details</p>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label>Program Name</label>
+              <input class="form-control" [value]="fee.ProgramName" readonly />
+            </div>
+            <div class="col-md-3">
+              <label>Program Code</label>
+              <input class="form-control" [value]="fee.ProgramCode" readonly />
+            </div>
+            <div class="col-md-3">
+              <label>Transaction Type</label>
+              <input class="form-control" [value]="fee.TransactionType" readonly />
+            </div>
+            <div class="col-md-3">
+              <label>Transaction Status</label>
+              <input class="form-control" [value]="fee.TxnStatus" readonly />
+            </div>
+          </div>
+          <div class="row g-3 mt-2">
+            <div class="col-md-4">
+              <label>MCC</label>
+              <input class="form-control" [value]="fee.MCC" readonly />
+            </div>
+            <div class="col-md-4">
+              <label>Operation</label>
+              <input class="form-control" [value]="fee.Operation" readonly />
+            </div>
+            <div class="col-md-4">
+              <label>Status</label>
+              <input class="form-control" [value]="fee.Status" readonly />
+            </div>
+          </div>
+        </div>
+
+        <!-- GST & Additional Charges -->
+        <div class="section mb-3">
+          <p class="section-header">GST & Additional Charges</p>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label>GST Applicable</label>
+              <input class="form-control" [value]="fee.IsGst ? 'Yes' : 'No'" readonly />
+            </div>
+            <div class="col-md-3">
+              <label>GST Value</label>
+              <input class="form-control" [value]="fee.GstValue" readonly />
+            </div>
+            <div class="col-md-3">
+              <label>Is Surcharge</label>
+              <input class="form-control" [value]="fee.IsSurcharge ? 'Yes' : 'No'" readonly />
+            </div>
+            <div class="col-md-3">
+              <label>Auto Apply</label>
+              <input class="form-control" [value]="fee.IsAutoApply ? 'Yes' : 'No'" readonly />
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="section">
+          <p class="section-header">Description</p>
+          <textarea class="form-control" rows="2" [value]="fee.Description" readonly></textarea>
+        </div>
+
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>
+
+
+
+<div  class="no-data-msg" *ngIf="!feeList || feeList?.length === 0">
+  {{ noDataMessage }}
+  <img src="../../../../../assets/nodata.png" alt="No Data">
+</div>
+

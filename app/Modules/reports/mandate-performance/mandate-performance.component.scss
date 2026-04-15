@@ -1,0 +1,100 @@
+$primary-color: #2196f3;
+$text-color-dark: #212121;
+$text-color-light: #616161;
+$border-color: #e0e0e0;
+
+$success-color: #0f8b4f;
+$failure-color: #d93025;
+
+.fee-constructor-container {
+  transition: width 0.3s ease, margin-left 0.3s ease;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  padding: 1em;
+  margin-top: 0;
+  overflow-x: hidden;
+  
+  &.collapsed {
+    width: 93%;
+    margin-left: 7%;
+  }
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eaeaea;
+
+  .title-section {
+    .section-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #546881;
+      margin: 0;
+    }
+  }
+}
+
+.chart-container {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+// Override ngx-charts default styles to match your theme
+::ng-deep {
+  .ngx-charts {
+    text {
+      fill: #546881 !important;
+      font-family: inherit;
+    }
+
+    .pie-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .legend-title-text {
+      font-size: 14px;
+      color: #546881;
+      font-weight: 500;
+    }
+
+    .legend-label {
+      font-size: 13px;
+      color: #909091;
+    }
+
+    .tooltip-anchor {
+      fill: #333;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 1024px) {
+  .chart-container {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .chart-container {
+    padding: 0.5rem;
+    min-height: 300px;
+  }
+
+  ::ng-deep .ngx-charts {
+    .legend-labels {
+      width: 100% !important;
+      margin-top: 20px;
+    }
+  }
+}

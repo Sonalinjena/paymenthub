@@ -1,0 +1,87 @@
+<div class="task-table-wrapper" *ngIf="userTaskData && userTaskData.length">
+  <div class="title-section"></div>
+  <mat-table mat-table [dataSource]="userTaskDataSource" class="task-table">
+    <!-- Merchant ID -->
+    <ng-container matColumnDef="merchantId">
+      <th mat-header-cell *matHeaderCellDef>Merchant ID</th>
+      <td
+        mat-cell
+        *matCellDef="let task"
+       
+      >
+        {{ task.merchantId }}
+      </td>
+    </ng-container>
+
+    <!-- Application ID -->
+    <ng-container matColumnDef="applicationId">
+      <th mat-header-cell *matHeaderCellDef>Application ID</th>
+      <td mat-cell *matCellDef="let task">
+        {{ task.applicationId }}
+      </td>
+    </ng-container>
+
+    <!-- Task Stage -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Merchant Name</th>
+      <td mat-cell *matCellDef="let task">
+        {{ task.name }}
+      </td>
+    </ng-container>
+
+    <!-- Email -->
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let task">
+        {{ task.email }}
+      </td>
+    </ng-container>
+
+    <!-- Onboard Status -->
+    <ng-container matColumnDef="appnStatus">
+      <th mat-header-cell *matHeaderCellDef>Onboard Status</th>
+      <td mat-cell *matCellDef="let task">
+        <span
+          class="status-chip"
+          [ngClass]="{
+            active: task.appnStatus === 'CREATED',
+            completed: task.appnStatus === 'COMPLETED'
+          }"
+        >
+          {{ task.appnStatus }}
+        </span>
+      </td>
+    </ng-container>
+
+    <!-- Created Date -->
+    <ng-container matColumnDef="createdDate">
+      <th mat-header-cell *matHeaderCellDef>Created On</th>
+      <td mat-cell *matCellDef="let task">
+        {{ task.createdDate | date : "dd MMM yyyy, hh:mm a" }}
+      </td>
+    </ng-container>
+
+    <!-- Action -->
+    <ng-container matColumnDef="action">
+      <th mat-header-cell *matHeaderCellDef>Approve</th>
+      <td mat-cell *matCellDef="let task" class="action-buttons">
+        <button matTooltip="Open Form" (click)="openForm(task)">
+          <i class="fa-solid fa-file-pen"></i>
+        </button>
+      </td>
+    </ng-container>
+
+    <!-- Table Rows -->
+    <tr mat-header-row *matHeaderRowDef="taskColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: taskColumns"></tr>
+  </mat-table>
+
+  <mat-paginator
+    [pageSize]="5"
+    [pageSizeOptions]="[5, 10, 20]"
+    showFirstLastButtons
+  >
+  </mat-paginator>
+</div>
+
+<div *ngIf="!userTaskData.length" class="no-tasks">No user tasks found.</div>

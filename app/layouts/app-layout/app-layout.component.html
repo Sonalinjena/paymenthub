@@ -1,0 +1,28 @@
+
+<div class="app-layout">
+  <div
+    class="sidebar-backdrop"
+    [class.show]="isSidebarOpen"
+    (click)="closeSidebar()"
+  ></div>
+
+  <div class="layout-inner">
+    <app-side-nav class="sidebar" 
+     [class.mobile-open]="isSidebarOpen">
+    </app-side-nav>
+
+    <div class="main-section">
+      <app-top-nav
+        class="topnav"
+        (sidebarToggle)="toggleSidebar()"
+      ></app-top-nav>
+
+      <div class="page-container">
+        <div class="breadcrumb-container">
+          <app-breadcrumb></app-breadcrumb>
+        </div>
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>

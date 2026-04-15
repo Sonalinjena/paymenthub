@@ -1,0 +1,332 @@
+<div class="d-flex sidebar-wrapper">
+  <nav class="sidebar navbar navbar-expand-lg flex-column" [class.open]="open" [class.collapsed]="collapsed">
+    <div class="brand-container d-lg-none" [class.open]="open">
+      <img src="../../../assets/jio.png" alt="Logo" class="brand-logo" />
+    </div>
+    <div class="container-fluid flex-column align-items-start p-0">
+      <ul class="navbar-nav flex-column w-100">
+        <!-- Dashboard -->
+        <li class="nav-item" routerLink="home" routerLinkActive="active">
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-gauge-high me-2"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+
+        <!-- Program creation -->
+        <!-- <li
+          class="nav-item"
+          routerLink="program-creation/program"
+          routerLinkActive="active"
+        >
+          <a class="nav-link d-flex align-items-center">
+            <i class="fas fa-project-diagram me-2"></i>
+            <span>Program creation</span>
+          </a>
+        </li> -->
+
+
+        <li class="nav-item dropdown">
+          <a class="nav-link d-flex align-items-center justify-content-between" href="#"
+            (click)="toggleMenu('configuration'); $event.preventDefault()">
+            <div>
+              <i class="fa-solid fa-sliders-h me-2"></i>
+              <span>Program Management</span>
+            </div>
+            <i class="fas" [ngClass]="{
+                'fa-chevron-right': !menuStates.configuration,
+                'fa-chevron-up': menuStates.configuration
+              }"></i>
+          </a>
+
+          <!-- Configuration Submenu -->
+          <ul class="collapse list-styled ms-3" [ngClass]="{ show: menuStates.configuration }">
+             <li routerLink="program-creation/program" [ngClass]="{ active: isActive('program-creation/program') }">
+              <a class="nav-link"><span>Program Creation</span></a>
+            </li>
+            <li routerLink="configuration/prog-config" [ngClass]="{ active: isActive('configuration/prog-config') }">
+              <a class="nav-link"><span>Program Configuration</span></a>
+            </li>
+           
+          </ul>
+        </li>
+
+        <!-- Main Billing -->
+        <li class="nav-item dropdown">
+          <a class="nav-link d-flex align-items-center justify-content-between" href="#"
+            (click)="toggleMenu('billing'); $event.preventDefault()">
+            <div>
+              <i class="fas fa-file-invoice me-2"></i>
+              <!-- <span>Billing</span> -->
+              <span>Fee Management</span>
+            </div>
+            <i class="fas" [ngClass]="{
+                'fa-chevron-right': !menuStates.billing,
+                'fa-chevron-up': menuStates.billing
+              }"></i>
+          </a>
+
+          <!-- Billing Submenu -->
+          <ul class="collapse list-styled ms-3" [ngClass]="{ show: menuStates.billing }">
+            <!-- Fee Constructor -->
+            <li routerLink="billing/fee-con" [ngClass]="{ active: isActive('billing/fee-con') }">
+              <a class="nav-link">Fee Constructor</a>
+            </li>
+
+            <!-- MRP -->
+            <li routerLink="billing/fee-mapping" [ngClass]="{ active: isActive('billing/fee-mapping') }">
+              <a class="nav-link">
+                <span>Fee Mapping</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!--new Report Analytics-->
+        <li class="nav-item dropdown">
+          <a class="nav-link d-flex align-items-center justify-content-between" href="#"
+            (click)="toggleMenu('reports'); $event.preventDefault()">
+            <div>
+              <i class="fas fa-file-invoice me-2"></i>
+              <span>Reports</span>
+            </div>
+            <i class="fas" [ngClass]="{
+                'fa-chevron-right': !menuStates.reports,
+                'fa-chevron-up': menuStates.reports
+              }"></i>
+          </a>
+
+          <!-- Report Analytics Submenu -->
+          <ul class="collapse list-styled ms-3" [ngClass]="{ show: menuStates.reports }">
+            <!-- Fee Constructor -->
+
+            <!-- Report Settlement -->
+            <li routerLink="reports/settlement-and-reconciliation" [ngClass]="{
+                active: isActive('reports/settlement-and-reconciliation')
+              }">
+              <a class="nav-link">
+                <span>Settlement</span>
+              </a>
+            </li>
+
+            <li routerLink="reports/unified-transaction-reporting" [ngClass]="{
+                active: isActive('reports/settlement-and-reconciliation')
+              }">
+              <a class="nav-link">
+                <span>Unified Transaction Reporting</span>
+              </a>
+            </li>
+
+            <li routerLink="reports/bank-level-success-rate" [ngClass]="{
+                active: isActive('reports/bank-level-success-rate')
+              }">
+              <a class="nav-link">
+                <span>Program Level Success Rate</span>
+              </a>
+            </li>
+
+            <li routerLink="reports/mandate-performance"
+              [ngClass]="{ active: isActive('reports/mandate-performance') }">
+              <a class="nav-link">
+                <span>Mandate Performance</span>
+              </a>
+            </li>
+
+            <li routerLink="reports/compliance-reporting-module" [ngClass]="{
+                active: isActive('reports/compliance-reporting-module')
+              }">
+              <a class="nav-link">
+                <span>Compliance Reporting Module</span>
+              </a>
+            </li>
+            <!-- <li
+              routerLink="reports/refund-and-chargeback"
+              [ngClass]="{ active: isActive('reports/refund-and-chargeback') }"
+            >
+              <a class="nav-link">Refund And Chargeback</a> -->
+
+            <li routerLink="reports/chargeback-report" [ngClass]="{ active: isActive('reports/chargeback-report') }">
+              <a class="nav-link">
+                <span>Chargeback Report</span>
+              </a>
+            </li>
+
+            <li routerLink="reports/latency-and-performance" [ngClass]="{
+                active: isActive('reports/latency-and-performance')
+              }">
+              <a class="nav-link">
+                <span>Latency And Performance</span>
+              </a>
+            </li>
+
+            <li routerLink="reports/opertional-health" [ngClass]="{ active: isActive('reports/opertional-health') }">
+              <a class="nav-link">
+                <span>Opertional Health Data </span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Transactions -->
+        <li class="nav-item" routerLink="transactions/payment-init" routerLinkActive="active">
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-credit-card me-2"></i>
+            <span>Transactions</span>
+          </a>
+        </li>
+
+        <!-- Merchant Management -->
+        <li class="nav-item dropdown">
+          <a class="nav-link d-flex align-items-center justify-content-between" href="#"
+            (click)="toggleMenu('merchantMgmt'); $event.preventDefault()">
+            <div>
+              <i class="fa-solid fa-users me-2"></i>
+              <span id="merchant-mgmt">Merchant</span>
+            </div>
+
+            <i class="fas" [ngClass]="{
+                'fa-chevron-right': !menuStates.merchantMgmt,
+                'fa-chevron-up': menuStates.merchantMgmt
+              }"></i>
+          </a>
+
+          <!-- Submenu -->
+          <ul class="collapse list-styled ms-3" [ngClass]="{ show: menuStates.merchantMgmt }">
+            <!-- Merchant Onboard -->
+            <li routerLink="merchant/merchant-mgmt" [ngClass]="{ active: isActive('merch-mgmt/merchant-mgmt') }">
+              <a class="nav-link">Merchant Management</a>
+            </li>
+            <!-- Merchant Onboard -->
+            <li routerLink="merchant/merchant-onboard" [ngClass]="{ active: isActive('merch-mgmt/merchant-onboard') }"
+              *ngIf="userRole == 'ROLE_RETAILER'">
+              <a class="nav-link">Merchant Onboard</a>
+            </li>
+
+            <!-- Merchant Approval -->
+            <li routerLink="merchant/merchant-approval" [ngClass]="{ active: isActive('merch-mgmt/merchant-approval') }"
+              *ngIf="userRole == 'ROLE_ADMIN'">
+              <a class="nav-link">Merchant Approval</a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Customer Invoices -->
+        <!-- <li
+          class="nav-item"
+          routerLink="customer-invoices"
+          routerLinkActive="active"
+        >
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-file-invoice-dollar me-2"></i>
+            <span>Customer Invoices</span>
+          </a>
+        </li> -->
+
+        <!-- Queues -->
+        <!-- <li class="nav-item" routerLink="queues" routerLinkActive="active">
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-list-check me-2"></i>
+            <span>Queues</span>
+          </a>
+        </li> -->
+
+        <!-- Antifraud -->
+        <li class="nav-item" routerLink="antifraud" routerLinkActive="active">
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-shield-halved me-2"></i>
+            <span>Antifraud</span>
+          </a>
+        </li>
+
+        <!--Payment Page-->
+        <!-- <li class="nav-item" routerLink="antifraud" routerLinkActive="active">
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-money-check-dollar me-2"></i>
+            <span>Payment Page</span>
+          </a>
+        </li> -->
+        <li class="nav-item" routerLink="payments/payments-page-designer" routerLinkActive="active">
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-users me-2"></i>
+            <span>Payment Page</span>
+          </a>
+        </li>
+
+        <!---->
+        <!-- <li
+          class="nav-item"
+          routerLink="rental/rental-ledger"
+          routerLinkActive="active"
+        >
+          <a class="nav-link d-flex align-items-center">
+            <i class="fas fa-file-invoice-dollar me-2"></i>
+            <span>Rental</span>
+          </a>
+        </li> -->
+        <li class="nav-item dropdown">
+          <a class="nav-link d-flex align-items-center justify-content-between" href="#"
+            (click)="toggleMenu('rental'); $event.preventDefault()">
+            <div>
+              <i class="fa-solid fa-file-invoice-dollar me-2"></i>
+              <span>Rental</span>
+            </div>
+
+            <i class="fas" [ngClass]="{
+                'fa-chevron-right': !menuStates.rental,
+                'fa-chevron-up': menuStates.rental
+              }"></i>
+          </a>
+
+          <!-- Rental Submenu -->
+          <ul class="collapse list-styled ms-3" [ngClass]="{ show: menuStates.rental }">
+            <!-- Rental Management -->
+            <li routerLink="rental/rental-ledger" [ngClass]="{ active: isActive('rental/rental-ledger') }">
+              <a class="nav-link">Rental Management</a>
+            </li>
+
+            <!-- Rental Report -->
+            <li routerLink="rental/rental-report" [ngClass]="{ active: isActive('rental/rental-report') }">
+              <a class="nav-link">Rental Report</a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Reconciliation -->
+        <li class="nav-item" routerLink="reconciliation" routerLinkActive="active">
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-sync-alt me-2"></i>
+            <span>Reconciliation</span>
+          </a>
+        </li>
+
+        <!-- Decline Reason Management -->
+        <!-- <li
+          class="nav-item"
+          routerLink="decline-reason"
+          routerLinkActive="active"
+        >
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i>
+            <span>Decline Reason Management</span>
+          </a>
+        </li> -->
+
+        <!-- Schedules -->
+        <!-- <li class="nav-item" routerLink="schedules" routerLinkActive="active">
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-calendar-alt me-2"></i>
+            <span>Schedules</span>
+          </a>
+        </li> -->
+
+        <!-- Credits -->
+        <!-- <li class="nav-item" routerLink="credits" routerLinkActive="active">
+          <a class="nav-link d-flex align-items-center">
+            <i class="fa-solid fa-coins me-2"></i>
+            <span>Credits</span>
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </nav>
+</div>

@@ -1,0 +1,506 @@
+<div class="mapping-container" *ngIf="!showStepper">
+  <div class="page-header">
+    <h2 class="page-title">Fee Mapping</h2>
+    <button class="create-btn" (click)="showStepper = true">Map Fees</button>
+  </div>
+  <div class="table-search">
+    <i class="fa fa-search search-icon"></i>
+    <input type="text" placeholder="Search..." class="search-input" (input)="applyFilter($event)" />
+  </div>
+  <div class="list-table-wrapper">
+    <!-- NO DATA -->
+    <div *ngIf="
+        planSource.data.length === 0 ||
+        (planSource.data.length > 0 && planSource.filteredData.length === 0)
+      " class="empty-state">
+      <i class="fa fa-circle-xmark empty-icon"></i>
+      <div class="empty-title">
+        {{ planSource.data.length === 0 ? 'No data available' : 'No matching search results' }}
+      </div>
+
+      <div class="empty-subtitle">
+        {{
+        planSource.data.length === 0
+        ? 'Data will appear here once available.'
+        : 'Try adjusting your search keywords.'
+        }}
+      </div>
+    </div>
+    <div *ngIf="planSource.filteredData.length > 0">
+      <div class="list-table-scroll">
+        <table mat-table [dataSource]="planSource" class="list-table">
+          <ng-container matColumnDef="merchant_name">
+            <th mat-header-cell *matHeaderCellDef>Merchant Name</th>
+            <td mat-cell *matCellDef="let e">{{ e.merchant_name || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="admin_name">
+            <th mat-header-cell *matHeaderCellDef>Admin Name</th>
+            <td mat-cell *matCellDef="let e">{{ e.admin_name || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="mcc">
+            <th mat-header-cell *matHeaderCellDef>MCC</th>
+            <td mat-cell *matCellDef="let e">
+              <span class="chip">{{ e.mcc || 'NA' }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="mid">
+            <th mat-header-cell *matHeaderCellDef>MID</th>
+            <td mat-cell *matCellDef="let e" class="truncate" [matTooltip]="e.mid">
+              {{ e.mid || 'NA' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="program_name">
+            <th mat-header-cell *matHeaderCellDef>Program Name</th>
+            <td mat-cell *matCellDef="let e">{{ e.program_name || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="program_code">
+            <th mat-header-cell *matHeaderCellDef>Program Code</th>
+            <td mat-cell *matCellDef="let e">{{ e.program_code || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="fee_name">
+            <th mat-header-cell *matHeaderCellDef>Fee Name</th>
+            <td mat-cell *matCellDef="let e">{{ e.fee_name || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="fee_code">
+            <th mat-header-cell *matHeaderCellDef>Fee Code</th>
+            <td mat-cell *matCellDef="let e">{{ e.fee_code || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="fee_type">
+            <th mat-header-cell *matHeaderCellDef>Fee Type</th>
+            <td mat-cell *matCellDef="let e">{{ e.fee_type || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="fee_model">
+            <th mat-header-cell *matHeaderCellDef>Fee Model</th>
+            <td mat-cell *matCellDef="let e">{{ e.fee_model || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef>Category</th>
+            <td mat-cell *matCellDef="let e">
+              <span class="chip">{{ e.category || 'NA' }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="operation">
+            <th mat-header-cell *matHeaderCellDef>Operation</th>
+            <td mat-cell *matCellDef="let e">{{ e.operation || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="transaction_type">
+            <th mat-header-cell *matHeaderCellDef>Txn Type</th>
+            <td mat-cell *matCellDef="let e">{{ e.transaction_type || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="txn_status">
+            <th mat-header-cell *matHeaderCellDef>Txn Status</th>
+            <td mat-cell *matCellDef="let e">
+              <span class="status-badge" [ngClass]="{
+                  success: e.txn_status === 'SUCCESS',
+                  fail: e.txn_status === 'FAILED',
+                  pending: e.txn_status === 'PENDING'
+                }">{{ e.txn_status || 'NA' }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="value">
+            <th mat-header-cell *matHeaderCellDef>Value</th>
+            <td mat-cell *matCellDef="let e">{{ e.value ?? 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="min_amount">
+            <th mat-header-cell *matHeaderCellDef>Min Amount</th>
+            <td mat-cell *matCellDef="let e">{{ e.min_amount || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="max_amount">
+            <th mat-header-cell *matHeaderCellDef>Max Amount</th>
+            <td mat-cell *matCellDef="let e">{{ e.max_amount || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="currency">
+            <th mat-header-cell *matHeaderCellDef>Currency</th>
+            <td mat-cell *matCellDef="let e">{{ e.currency || 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="is_gst">
+            <th mat-header-cell *matHeaderCellDef>GST</th>
+            <td mat-cell *matCellDef="let e">{{ e.is_gst ? 'Yes' : 'No' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="gst_value">
+            <th mat-header-cell *matHeaderCellDef>GST Value (%)</th>
+            <td mat-cell *matCellDef="let e">{{ e.gst_value ?? 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="is_surcharge">
+            <th mat-header-cell *matHeaderCellDef>Surcharge</th>
+            <td mat-cell *matCellDef="let e">{{ e.is_surcharge ? 'Yes' : 'No' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="is_autoapply">
+            <th mat-header-cell *matHeaderCellDef>Auto Apply</th>
+            <td mat-cell *matCellDef="let e">{{ e.is_autoapply ? 'Yes' : 'No' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="time_period">
+            <th mat-header-cell *matHeaderCellDef>Time Period</th>
+            <td mat-cell *matCellDef="let e">{{ e.time_period ?? 'NA' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>Description</th>
+            <td mat-cell *matCellDef="let e" class="truncate" [matTooltip]="e.description" matTooltipPosition="above">
+              {{ e.description || 'NA' }}
+            </td>
+          </ng-container>
+
+          <!-- ✅ Indian date format -->
+          <ng-container matColumnDef="created_at">
+            <th mat-header-cell *matHeaderCellDef>Created At</th>
+            <td mat-cell *matCellDef="let e">
+              {{
+              e.created_at ? (e.created_at | date: 'dd MMM yyyy, hh:mm a' : 'Asia/Kolkata') : 'NA'
+              }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="updated_at">
+            <th mat-header-cell *matHeaderCellDef>Updated At</th>
+            <td mat-cell *matCellDef="let e">
+              {{
+              e.updated_at ? (e.updated_at | date: 'dd MMM yyyy, hh:mm a' : 'Asia/Kolkata') : 'NA'
+              }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let e">
+              <span class="status-badge" [ngClass]="{
+                  success: e.status === 'ACTIVE',
+                  fail: e.status === 'INACTIVE'
+                }">{{ e.status || 'NA' }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef>Action</th>
+            <td mat-cell *matCellDef="let e" class="action-buttons">
+              <button class="action-btn" matTooltip="Edit" (click)="edit(e)">
+                <i class="far fa-edit"></i>
+              </button>
+              <button class="action-btn danger" matTooltip="Remove" (click)="deleteRow(e)">
+                <i class="fas fa-times"></i>
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="planColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: planColumns"></tr>
+        </table>
+      </div>
+    </div>
+
+    <mat-paginator *ngIf="planSource.data.length > 0" #planPaginator [pageSize]="pageSize"
+      [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons>
+    </mat-paginator>
+  </div>
+</div>
+<div class="mapping-container" *ngIf="showStepper">
+  <div class="page-header">
+    <h2 class="page-title">Create New Plan</h2>
+    <button class="create-btn" (click)="viewplan()">View Plans</button>
+  </div>
+  <mat-horizontal-stepper [linear]="false" #stepper>
+    <!-- STEP 1: ADMIN + MERCHANT + MCC -->
+    <mat-step [stepControl]="step1Form">
+      <form [formGroup]="step1Form">
+        <h2 class="step-title">Fee Mapping</h2>
+
+        <div class="form-grid">
+          <!-- Admin -->
+          <mat-form-field appearance="outline">
+            <mat-label>Admin Name</mat-label>
+            <input matInput formControlName="admin_name" readonly />
+          </mat-form-field>
+
+          <!-- Merchant Name -->
+          <!-- ✅ ONLY this — remove the old mat-select entirely -->
+          <mat-form-field appearance="outline">
+            <mat-label>Merchant Name</mat-label>
+
+            <input type="text" matInput placeholder="Search merchant..." formControlName="merchant_name"
+              [matAutocomplete]="auto" (input)="filterMerchants($event)" />
+
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onMerchantSelect($event.option.value)">
+              <mat-option *ngFor="let m of filteredMerchants; trackBy: trackByMerchantId" [value]="m.merchantId">
+                {{ m.merchantId }}
+              </mat-option>
+            </mat-autocomplete>
+
+            <mat-error *ngIf="
+      step1Form.get('merchant_name')?.hasError('required') &&
+      (step1Form.get('merchant_name')?.touched || step1Form.get('merchant_name')?.dirty)
+    ">
+              Merchant Name is required
+            </mat-error>
+          </mat-form-field>
+          <!-- MCC -->
+          <mat-form-field appearance="outline">
+            <mat-label>MCC</mat-label>
+            <input matInput formControlName="mcc" readonly />
+            <mat-error *ngIf="
+                step1Form.get('mcc')?.hasError('required') &&
+                (step1Form.get('mcc')?.touched || step1Form.get('mcc')?.dirty)
+              ">
+              MCC is required
+            </mat-error>
+          </mat-form-field>
+
+          <!-- MID (inside program_info) -->
+          <mat-form-field appearance="outline">
+            <mat-label>MID</mat-label>
+            <input matInput formControlName="mid" readonly />
+            <mat-error *ngIf="
+                step1Form.get('mid')?.hasError('required') &&
+                (step1Form.get('mid')?.touched || step1Form.get('mid')?.dirty)
+              ">
+              MID is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="step-buttons">
+          <button mat-flat-button color="primary" [disabled]="step1Form.invalid" (click)="fetchFeeListByMcc(stepper)">
+            Next
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- STEP 2: FEE TABLE -->
+    <mat-step [stepControl]="step2Form">
+      <form [formGroup]="step2Form">
+        <h2 class="step-title">Select Fees for Mapping</h2>
+        <div class="fee-table-wrapper">
+          <table mat-table [dataSource]="feeDataSource" class="fee-table">
+            <!-- Select Checkbox -->
+            <ng-container matColumnDef="select">
+              <th mat-header-cell *matHeaderCellDef>Select</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                <mat-checkbox (change)="toggleFeeSelection(row)" [checked]="row.isMapped || isFeeSelected(row)"
+                  [disabled]="row.isMapped" [matTooltip]="row.isMapped ? 'Fee is already mapped' : ''"
+                  matTooltipPosition="right" matTooltipClass="custom-tooltip"></mat-checkbox>
+              </td>
+            </ng-container>
+
+            <!-- Fee Name -->
+            <ng-container matColumnDef="fee_name">
+              <th mat-header-cell *matHeaderCellDef>Fee Name</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.fee_name }}
+              </td>
+            </ng-container>
+
+            <!-- Fee Type -->
+            <ng-container matColumnDef="fee_type">
+              <th mat-header-cell *matHeaderCellDef>Fee Type</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.fee_type }}
+              </td>
+            </ng-container>
+
+            <!-- MCC -->
+            <ng-container matColumnDef="mcc">
+              <th mat-header-cell *matHeaderCellDef>MCC</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.mcc }}
+              </td>
+            </ng-container>
+
+            <!-- Fee Model -->
+            <ng-container matColumnDef="fee_model">
+              <th mat-header-cell *matHeaderCellDef>Fee Model</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.fee_model }}
+              </td>
+            </ng-container>
+
+            <!-- Category -->
+            <ng-container matColumnDef="category">
+              <th mat-header-cell *matHeaderCellDef>Category</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.category }}
+              </td>
+            </ng-container>
+
+            <!-- Program Name -->
+            <ng-container matColumnDef="program_name">
+              <th mat-header-cell *matHeaderCellDef>Program Name</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.program_name }}
+              </td>
+            </ng-container>
+
+            <!-- Program Code -->
+            <ng-container matColumnDef="program_code">
+              <th mat-header-cell *matHeaderCellDef>Program Code</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.program_code }}
+              </td>
+            </ng-container>
+
+            <!-- Operation -->
+            <ng-container matColumnDef="operation">
+              <th mat-header-cell *matHeaderCellDef>Operation</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.operation }}
+              </td>
+            </ng-container>
+
+            <!-- Value -->
+            <ng-container matColumnDef="value">
+              <th mat-header-cell *matHeaderCellDef>Value</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.value }}
+              </td>
+            </ng-container>
+
+            <!-- Is GST -->
+            <ng-container matColumnDef="is_gst">
+              <th mat-header-cell *matHeaderCellDef>GST</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.is_gst ? 'Yes' : 'No' }}
+              </td>
+            </ng-container>
+
+            <!-- GST Value -->
+            <ng-container matColumnDef="gst_value">
+              <th mat-header-cell *matHeaderCellDef>GST Value (%)</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.gst_value }}
+              </td>
+            </ng-container>
+
+            <!-- Is Surcharge -->
+            <ng-container matColumnDef="is_surcharge">
+              <th mat-header-cell *matHeaderCellDef>Surcharge</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.is_surcharge ? 'Yes' : 'No' }}
+              </td>
+            </ng-container>
+
+            <!-- Transaction Type -->
+            <ng-container matColumnDef="transaction_type">
+              <th mat-header-cell *matHeaderCellDef>Transaction Type</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.transaction_type }}
+              </td>
+            </ng-container>
+
+            <!-- Time Period -->
+            <ng-container matColumnDef="time_period">
+              <th mat-header-cell *matHeaderCellDef>Time Period</th>
+              <td mat-cell *matCellDef="let row" [ngClass]="{ rowdisabled: row.isMapped }">
+                {{ row.time_period }}
+              </td>
+            </ng-container>
+
+            <!-- Header & Rows -->
+            <tr mat-header-row *matHeaderRowDef="feeColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: feeColumns"></tr>
+          </table>
+        </div>
+
+        <mat-paginator #feePaginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons
+          showFirstLastButtons>
+        </mat-paginator>
+
+        <div class="step-buttons">
+          <button mat-button matStepperPrevious>Back</button>
+          <button mat-flat-button matStepperNext color="primary" [disabled]="!step2Form.get('fees')?.value?.length">
+            Review
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- STEP 3: REVIEW -->
+    <mat-step>
+      <h2 class="step-title">Review Mapping</h2>
+
+      <mat-card class="review-card">
+        <h3 class="step-title">Admin & Merchant Details</h3>
+        <div class="pair">
+          <span>Admin:</span><span>{{ step1Form.value.admin_name }}</span>
+        </div>
+        <div class="pair">
+          <span>Merchant:</span><span>{{ step1Form.value.merchant_name }}</span>
+        </div>
+        <div class="pair">
+          <span>Merchant Id:</span><span>{{ step1Form.value.mid }}</span>
+        </div>
+        <div class="pair">
+          <span>MCC:</span><span>{{ step1Form.value.mcc }}</span>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <h3>Selected Fees</h3>
+
+        <table class="fee-table">
+          <tr class="table-header">
+            <th>Fee Name</th>
+            <th>Fee Code</th>
+            <th>Type</th>
+          </tr>
+
+          <tr *ngFor="let fee of selectedFees">
+            <td>{{ fee.fee_name }}</td>
+            <td>{{ fee.fee_code }}</td>
+            <td>{{ fee.fee_type }}</td>
+          </tr>
+        </table>
+
+        <div *ngIf="selectedFees.length === 0" class="empty-state">
+          <mat-icon class="empty-icon">inbox</mat-icon>
+          <p class="empty-text">No fees selected</p>
+        </div>
+      </mat-card>
+
+      <div class="step-buttons">
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-flat-button color="primary" [disabled]="selectedFees.length === 0" (click)="submitMapping()">
+          Submit
+        </button>
+      </div>
+    </mat-step>
+  </mat-horizontal-stepper>
+</div>
+
+<!-- ✅ delete confirm dialog template -->
+<ng-template #deleteMerchantFeeDialog>
+  <div class="header-cont">
+    <p class="header-title">Confirm delete</p>
+    <button type="button" class="close-btn" (click)="closeDeleteDialog()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <mat-dialog-content class="dialog-content">
+    Are you sure you want to delete this fee mapping?
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="dialog-actions">
+    <button class="btn-danger" (click)="confirmDelete()">Yes</button>
+    <button class="btn-secondary" (click)="closeDeleteDialog()">No</button>
+  </mat-dialog-actions>
+</ng-template>

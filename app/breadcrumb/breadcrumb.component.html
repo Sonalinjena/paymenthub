@@ -1,0 +1,26 @@
+
+
+<ng-container *ngIf="breadcrumbs.length > 0">
+  <div class="breadcrumb-header d-flex justify-content-between align-items-center">
+    <h3 class="page-title mb-0">
+      {{ breadcrumbs[breadcrumbs.length - 1].label }}
+    </h3>
+
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li
+          *ngFor="let breadcrumb of breadcrumbs; let last = last"
+          class="breadcrumb-item"
+          [class.active]="last"
+        >
+          <ng-container *ngIf="!last">
+            <a [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
+          </ng-container>
+          <ng-container *ngIf="last">
+            {{ breadcrumb.label }}
+          </ng-container>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</ng-container>

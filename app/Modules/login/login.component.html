@@ -1,0 +1,56 @@
+<div class="main">
+  <div class="left">
+    <img
+      src="../../assets/Rectanglebg.png"
+      alt="illustration"
+      class="illustration"
+    />
+  </div>
+
+  <div class="right">
+    <div class="login-card shadow p-4 rounded">
+      <div class="text-center mb-4">
+        <img src="../../assets/jio.png" alt="isu" class="logo mb-2" />
+        <h4>Sign in</h4>
+      </div>
+
+      <p class="text-muted text-center mb-4">
+        Enter your credentials to continue to the Portal
+      </p>
+
+      <form [formGroup]="loginForm">
+        <mat-form-field appearance="outline" class="full-width mb-3">
+          <mat-label>Admin</mat-label>
+          <input matInput formControlName="admin" [disabled]="true" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width mb-3">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="showPassword = !showPassword"
+          >
+            <mat-icon>{{
+              showPassword ? "visibility_off" : "visibility"
+            }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <button class="login-btn w-100 py-2" 
+        [disabled]="loginForm.invalid" 
+        [ngClass]="{disabled:loginForm.invalid}"
+        (click)="loginAdmin()"
+        >
+          LOGIN
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

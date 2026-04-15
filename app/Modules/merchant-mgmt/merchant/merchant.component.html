@@ -1,0 +1,196 @@
+<div *ngIf="!selectedReportData" class="fee-constructor-container" [ngClass]="{ collapsed: isCollapsed }">
+  <div class="header-container">
+    <div class="title-section">
+      <h4 class="section-title">Merchant Management</h4>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <mat-table mat-table [dataSource]="dataSource" class="fee-table">
+      <ng-container matColumnDef="merchant_id">
+        <th mat-header-cell *matHeaderCellDef>Merchant ID</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.merchant_id || "NA" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.name || "NA" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="admin">
+        <th mat-header-cell *matHeaderCellDef>Admin</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.admin || "NA" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="mcc">
+        <th mat-header-cell *matHeaderCellDef>MCC</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.mcc || "NA" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="kyc_status">
+        <th mat-header-cell *matHeaderCellDef>KYC Status</th>
+        <td mat-cell *matCellDef="let element">
+          <span class="status-badge" [ngClass]="{
+              success: element.kyc_status === 'Approved',
+              fail: element.kyc_status === 'Rejected',
+              pending: element.kyc_status === 'Pending'
+            }">
+            {{ element.kyc_status || "NA" }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="created_date">
+        <th mat-header-cell *matHeaderCellDef>Created Date</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.created_date || "NA" | date : "dd MMM yyyy, HH:mm" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="updated_date">
+        <th mat-header-cell *matHeaderCellDef>Updated Date</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.updated_date || "NA" | date : "dd MMM yyyy, HH:mm" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let element" class="action-buttons">
+          <button matTooltip="View Merchant Report" matTooltipPosition="above" (click)="report(element)">
+            <i class="fas fa-info-circle"></i>
+          </button>
+          <!-- <button matTooltip="View Merchant Fee Report" matTooltipPosition="above" (click)="merchantFeeReport(element)">
+            <i class="fa-regular fa-file-lines"></i>
+          </button> -->
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </mat-table>
+    <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons>
+    </mat-paginator>
+  </div>
+</div>
+
+<div *ngIf="selectedReportData">
+  <div class="merchant-card">
+  <button class="mainbtn" (click)="backToList()">
+    <mat-icon>arrow_back</mat-icon> Back
+  </button>
+
+  <div class="left-info">
+    <h2 class="merchant-name">{{ selectedReportData.name | uppercase }}</h2>
+
+    <div class="info-grid">
+      
+      <div class="program-row">
+        <span class="key-label">Merchant ID:</span>
+        <span class="value-text">{{ selectedReportData.merchant_id }}</span>
+      </div>
+
+      <div class="program-row">
+        <span class="key-label">KYC Status:</span>
+        <span class="value-text">{{ selectedReportData.kyc_status }}</span>
+      </div>
+
+      <div class="program-row">
+        <span class="key-label">Active:</span>
+        <span class="value-text">{{ selectedReportData.is_active ? 'Yes' : 'No' }}</span>
+      </div>
+
+      <div class="program-row">
+        <span class="key-label">Admin:</span>
+        <span class="value-text">{{ selectedReportData.admin }}</span>
+      </div>
+
+      <div class="program-row">
+        <span class="key-label">MCC:</span>
+        <span class="value-text">{{ selectedReportData.mcc }}</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+  <!--bascic & address info-->
+  <div class="merchant-card">
+  <h2 class="merchant-name" style="font-size: 20px;">CONTACT INFO</h2>
+
+  <div class="info-grid">
+
+    <div class="program-row">
+      <span class="key-label">Email:</span>
+      <span class="value-text">{{ selectedReportData.email }}</span>
+    </div>
+
+    <div class="program-row">
+      <span class="key-label">Phone:</span>
+      <span class="value-text">{{ selectedReportData.phone_number }}</span>
+    </div>
+
+    <div class="program-row">
+      <span class="key-label">Address:</span>
+      <span class="value-text">
+        {{ selectedReportData.address }},
+        {{ selectedReportData.city }},
+        {{ selectedReportData.state }} - {{ selectedReportData.pincode }}
+      </span>
+    </div>
+
+    <div class="program-row">
+      <span class="key-label">City:</span>
+      <span class="value-text">{{ selectedReportData.city }}</span>
+    </div>
+
+    <div class="program-row">
+      <span class="key-label">State:</span>
+      <span class="value-text">{{ selectedReportData.state }}</span>
+    </div>
+
+    <div class="program-row">
+      <span class="key-label">Pincode:</span>
+      <span class="value-text">{{ selectedReportData.pincode }}</span>
+    </div>
+
+  </div>
+</div>
+
+
+  <!--Dynamic tabs-->
+    <div class="merchant-card" *ngIf="selectedReportData.program_info?.length">
+      <h2 class="merchant-name" style="margin-bottom: 15px; font-size: 20px;">PROGRAM DETAILS</h2>
+
+      <mat-tab-group>
+
+        <mat-tab *ngFor="let item of selectedReportData.program_info" [label]="item.program_category">
+
+          <div class="program-container">
+          <div class="program-box" *ngFor="let p of item.programs">
+
+            <div class="program-row" *ngFor="let key of getKeys(p)">
+            <span class="key-label">{{ key.replace('_', ' ') | titlecase }}:</span>
+            <span class="value-text">{{ p[key] }}</span>
+          </div>
+
+          <button class="program-action-btn" (click)="handleProgramClick(item.program_category, p)">
+            View Fees
+          </button>
+
+          </div>
+          </div>
+
+        </mat-tab>
+
+      </mat-tab-group>
+    </div>
+
+  </div>
